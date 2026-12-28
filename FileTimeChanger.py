@@ -997,7 +997,7 @@ class Window(QMainWindow):
 		self.originalFileTime = fileTimes
 		
 		jsonFileTimes = json.dumps(fileTimes, indent=4).encode()
-		jsonFileTimes = bz2.compress(jsonFileTimes)
+		# jsonFileTimes = bz2.compress(jsonFileTimes)
 		
 		with open(fileName+':FTC', 'wb') as f:
 			f.write(jsonFileTimes)
@@ -1012,7 +1012,8 @@ class Window(QMainWindow):
 		
 		try: # Extraer datos añadidos del archivo
 			with open(fileName+':FTC', 'rb') as f:
-				data = bz2.decompress(f.read()).decode()
+				# data = bz2.decompress(f.read()).decode()
+				data = f.read()
 				jsonContent = json.loads(data)
 		except:
 			jsonContent = {}
