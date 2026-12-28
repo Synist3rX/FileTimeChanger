@@ -1,7 +1,7 @@
 
 # Tested in: Python 3.8.8 - Windows
 # By: LawlietJH
-# FileTimeChanger v1.1.0
+# FileTimeChanger v1.1.1
 
 from PyQt5.QtCore import (
 	Qt, QDate, QTime, QUrl,
@@ -21,6 +21,7 @@ from PyQt5.QtGui import (
 
 from functools import partial
 from ctypes import windll, wintypes, byref
+from pathlib import Path
 import win32clipboard as WCB
 import binascii
 import datetime
@@ -37,7 +38,7 @@ import os
 __author__  = 'LawlietJH'				# Desarrollador
 __title__   = 'FileTimeChanger'			# Titulo
 __appname__ = 'File Time Changer'		# Nombre
-__version__ = 'v1.1.0'					# Versión
+__version__ = 'v1.1.1'					# Versión
 
 #=======================================================================
 #=======================================================================
@@ -145,7 +146,7 @@ class Window(QMainWindow):
 	def _createWindow(self):
 		
 		self.setWindowTitle(f'{__appname__} {__version__} - By: {__author__}')
-		self.setWindowIcon(QIcon('icons/icon.png'))
+		self.setWindowIcon(load_icon('icon.png'))
 		
 		self.defaultSize = (
 			eval(self.configs['window']['default']['width']),
@@ -224,7 +225,7 @@ class Window(QMainWindow):
 		
 		# Pos: 0, 5
 		self.btnOpenFile = QPushButton(
-			QIcon('icons/find.png'),
+			load_icon('find.png'),
 			'Cargar Archivo...'
 		)
 		# ~ self.btnOpenFile.hide()
@@ -330,7 +331,7 @@ class Window(QMainWindow):
 		
 		# Pos: 4, 1
 		self.btnLoadCurrentTime = QPushButton(
-			QIcon('icons/update.png'),
+			load_icon('update.png'),
 			'Actualizar'
 			)
 		self.btnLoadCurrentTime.setToolTip(
@@ -340,7 +341,7 @@ class Window(QMainWindow):
 		
 		# Pos: 4, 2
 		self.btnUpFileTimes = QPushButton(
-			QIcon('icons/save.png'),
+			load_icon('save.png'),
 			'Cambiar Datos'
 			)
 		self.btnUpFileTimes.setEnabled(False)
@@ -351,7 +352,7 @@ class Window(QMainWindow):
 		
 		# Pos: 4, 5
 		self.btnRemoveFileTimes = QPushButton(
-			QIcon('icons/remove.png'),
+			load_icon('remove.png'),
 			'Elimina Tiempos Originales'
 			)
 		self.btnRemoveFileTimes.setEnabled(False)
@@ -364,7 +365,7 @@ class Window(QMainWindow):
 		
 		# Pos: 5, 1
 		self.btnRestoreCurrentFileTimes = QPushButton(
-			QIcon('icons/restore.png'),
+			load_icon('restore.png'),
 			'Restaurar'
 			)
 		self.btnRestoreCurrentFileTimes.setEnabled(False)
@@ -375,7 +376,7 @@ class Window(QMainWindow):
 		
 		# Pos: 5, 2
 		self.btnRestoreFileTimes = QPushButton(
-			QIcon('icons/reload.png'),
+			load_icon('reload.png'),
 			'Restaurar Orig.'
 			)
 		self.btnRestoreFileTimes.setEnabled(False)
@@ -428,14 +429,14 @@ class Window(QMainWindow):
 		# Creating action using the first constructor
 		# ~ self.newAction = QAction(self)
 		# ~ self.newAction.setText('&New')
-		# ~ self.newAction.setIcon(QIcon('icons/new.png'))
+		# ~ self.newAction.setIcon(load_icon('new.png'))
 		# Creating actions using the second constructor
-		self.openAction = QAction(QIcon('icons/open.png'), '&Open...', self)
-		self.updateWindowAction = QAction(QIcon('icons/restore.png'), '&Restore', self, enabled=False)
-		self.saveAction = QAction(QIcon('icons/save.png'), '&Save', self, enabled=False)
-		self.appendOriginalFileTimeAction = QAction(QIcon('icons/agregar.png'), '&Add FT', enabled=False)
-		self.removeOriginalFileTimeAction = QAction(QIcon('icons/remove.png'),  '&Del FT', enabled=False)
-		self.exitAction = QAction(QIcon('icons/exit.png'), '&Exit', self)
+		self.openAction = QAction(load_icon('open.png'), '&Open...', self)
+		self.updateWindowAction = QAction(load_icon('restore.png'), '&Restore', self, enabled=False)
+		self.saveAction = QAction(load_icon('save.png'), '&Save', self, enabled=False)
+		self.appendOriginalFileTimeAction = QAction(load_icon('agregar.png'), '&Add FT', enabled=False)
+		self.removeOriginalFileTimeAction = QAction(load_icon('remove.png'),  '&Del FT', enabled=False)
+		self.exitAction = QAction(load_icon('exit.png'), '&Exit', self)
 		#---------------------------------------------------------------
 		# Using Keys
 		self.openAction.setShortcut('Ctrl+O')
@@ -465,13 +466,13 @@ class Window(QMainWindow):
 		self.removeOriginalFileTimeAction.setToolTip(removeOriginalFileTimeTip)
 		#===============================================================
 		# 'Edit' actions
-		self.copyFileNameAction  = QAction(QIcon('icons/copy.png'),   '&Copy',  self, enabled=False)
-		self.pasteFileNameAction = QAction(QIcon('icons/paste.png'),  '&Paste', self)
-		self.cutFileNameAction   = QAction(QIcon('icons/cut.png'),    'C&ut',   self, enabled=False)
-		self.clearFileNameAction = QAction(QIcon('icons/delete.png'), 'C&lear', self, enabled=False)
+		self.copyFileNameAction  = QAction(load_icon('copy.png'),   '&Copy',  self, enabled=False)
+		self.pasteFileNameAction = QAction(load_icon('paste.png'),  '&Paste', self)
+		self.cutFileNameAction   = QAction(load_icon('cut.png'),    'C&ut',   self, enabled=False)
+		self.clearFileNameAction = QAction(load_icon('delete.png'), 'C&lear', self, enabled=False)
 		# Find and Replace
-		# ~ self.findAction    = QAction(QIcon('icons/find.png'),    '&Find...',    self)
-		# ~ self.replaceAction = QAction(QIcon('icons/replace.png'), '&Replace...', self)
+		# ~ self.findAction    = QAction(load_icon('find.png'),    '&Find...',    self)
+		# ~ self.replaceAction = QAction(load_icon('replace.png'), '&Replace...', self)
 		#---------------------------------------------------------------
 		# Using Keys
 		self.copyFileNameAction.setShortcut('Ctrl+Shift+C')
@@ -496,21 +497,21 @@ class Window(QMainWindow):
 		self.clearFileNameAction.setToolTip(clearFileNameTip)
 		#===============================================================
 		# Check actions
-		self.checkToolBarFileFloatingAction  = QAction(QIcon(f'icons/check-{self.configs["checkToolBarFile"]["FloatingAction"]}.png'),  '&Floating',   self)# checkable=True, checked=True)
-		self.checkToolBarFileShowNamesAction = QAction(QIcon(f'icons/check-{self.configs["checkToolBarFile"]["ShowNamesAction"]}.png'), '&Show Names', self)
-		self.checkToolBarFileVisibleAction   = QAction(QIcon(f'icons/check-{self.configs["checkToolBarFile"]["VisibleAction"]}.png'),   '&Visible',    self)
-		self.checkToolBarEditFloatingAction  = QAction(QIcon(f'icons/check-{self.configs["checkToolBarEdit"]["FloatingAction"]}.png'),  '&Floating',   self)
-		self.checkToolBarEditShowNamesAction = QAction(QIcon(f'icons/check-{self.configs["checkToolBarEdit"]["ShowNamesAction"]}.png'), '&Show Names', self)
-		self.checkToolBarEditVisibleAction   = QAction(QIcon(f'icons/check-{self.configs["checkToolBarEdit"]["VisibleAction"]}.png'),   '&Visible',    self)
+		self.checkToolBarFileFloatingAction  = QAction(load_icon(f'check-{self.configs["checkToolBarFile"]["FloatingAction"]}.png'),  '&Floating',   self)# checkable=True, checked=True)
+		self.checkToolBarFileShowNamesAction = QAction(load_icon(f'check-{self.configs["checkToolBarFile"]["ShowNamesAction"]}.png'), '&Show Names', self)
+		self.checkToolBarFileVisibleAction   = QAction(load_icon(f'check-{self.configs["checkToolBarFile"]["VisibleAction"]}.png'),   '&Visible',    self)
+		self.checkToolBarEditFloatingAction  = QAction(load_icon(f'check-{self.configs["checkToolBarEdit"]["FloatingAction"]}.png'),  '&Floating',   self)
+		self.checkToolBarEditShowNamesAction = QAction(load_icon(f'check-{self.configs["checkToolBarEdit"]["ShowNamesAction"]}.png'), '&Show Names', self)
+		self.checkToolBarEditVisibleAction   = QAction(load_icon(f'check-{self.configs["checkToolBarEdit"]["VisibleAction"]}.png'),   '&Visible',    self)
 		#===============================================================
 		# Window actions
-		self.resizeSmallAction   = QAction(QIcon('icons/mark.png'), '&Small', self)
-		self.resizeMediumAction  = QAction(QIcon('icons/mark.png'), '&Medium', self)
-		self.resizeDefaultAction = QAction(QIcon('icons/mark.png'), '&Default', self)
-		self.resizeLargeAction   = QAction(QIcon('icons/mark.png'), '&Large', self)
-		self.resizeExtraLargeAction = QAction(QIcon('icons/mark.png'), '&Extra Large', self)
-		self.centerTheWindowAction = QAction(QIcon('icons/center.png'), '&Center', self)
-		# ~ self.fixedSizeAction     = QAction(QIcon(f'icons/check-{self.configs["window"]["fixed"]}.png'), '&Fixed', self)
+		self.resizeSmallAction   = QAction(load_icon('mark.png'), '&Small', self)
+		self.resizeMediumAction  = QAction(load_icon('mark.png'), '&Medium', self)
+		self.resizeDefaultAction = QAction(load_icon('mark.png'), '&Default', self)
+		self.resizeLargeAction   = QAction(load_icon('mark.png'), '&Large', self)
+		self.resizeExtraLargeAction = QAction(load_icon('mark.png'), '&Extra Large', self)
+		self.centerTheWindowAction = QAction(load_icon('center.png'), '&Center', self)
+		# ~ self.fixedSizeAction     = QAction(load_icon(f'check-{self.configs["window"]["fixed"]}.png'), '&Fixed', self)
 		#---------------------------------------------------------------
 		# Adding 'Window' Tips
 		self.resizeSmallAction.setStatusTip('670x267')
@@ -521,8 +522,8 @@ class Window(QMainWindow):
 		self.centerTheWindowAction.setStatusTip('Centra la ventana en la pantalla')
 		#===============================================================
 		# Help actions
-		self.helpContentAction = QAction(QIcon('icons/help-content.png'), '&Help Content', self)
-		self.aboutAction = QAction(QIcon('icons/about.png'), '&About', self)
+		self.helpContentAction = QAction(load_icon('help-content.png'), '&Help Content', self)
+		self.aboutAction = QAction(load_icon('about.png'), '&About', self)
 	
 	def _createMenuBar(self):
 		menuBar = self.menuBar()
@@ -532,7 +533,7 @@ class Window(QMainWindow):
 		menuBar.addMenu(fileMenu)
 		fileMenu.addAction(self.openAction)
 		self.openRecentMenu = fileMenu.addMenu('O&pen Recent')
-		self.openRecentMenu.setIcon(QIcon('icons/open-recent.png'))
+		self.openRecentMenu.setIcon(load_icon('open-recent.png'))
 		fileMenu.addAction(self.updateWindowAction)
 		fileMenu.addSeparator()
 		fileMenu.addAction(self.saveAction)
@@ -549,16 +550,16 @@ class Window(QMainWindow):
 		editMenu.addSeparator()
 		editMenu.addAction(self.clearFileNameAction)
 		# Find and Replace submenu in the Edit menuS
-		# ~ findMenu = editMenu.addMenu(QIcon('icons/find-replace.png'), '&Find and Replace')
+		# ~ findMenu = editMenu.addMenu(load_icon('find-replace.png'), '&Find and Replace')
 		# ~ findMenu.addAction(self.findAction)
 		# ~ findMenu.addAction(self.replaceAction)
 		#===============================================================
 		# Check menu
 		checkMenu = menuBar.addMenu('&Check')
 		checkToolBarFileMenu = checkMenu.addMenu('&File Toolbar')
-		checkToolBarFileMenu.setIcon(QIcon('icons/mark.png'))
+		checkToolBarFileMenu.setIcon(load_icon('mark.png'))
 		checkToolBarEditMenu = checkMenu.addMenu('&Edit Toolbar')
-		checkToolBarEditMenu.setIcon(QIcon('icons/mark.png'))
+		checkToolBarEditMenu.setIcon(load_icon('mark.png'))
 		checkToolBarFileMenu.addAction(self.checkToolBarFileFloatingAction)
 		checkToolBarFileMenu.addAction(self.checkToolBarFileShowNamesAction)
 		checkToolBarFileMenu.addAction(self.checkToolBarFileVisibleAction)
@@ -568,7 +569,7 @@ class Window(QMainWindow):
 		#===============================================================
 		# Window menu
 		windowMenu = menuBar.addMenu('&Window')
-		windowResizeMenu = windowMenu.addMenu(QIcon('icons/resize.png'), '&Resize')
+		windowResizeMenu = windowMenu.addMenu(load_icon('resize.png'), '&Resize')
 		windowResizeMenu.addAction(self.resizeSmallAction)
 		windowResizeMenu.addAction(self.resizeMediumAction)
 		windowResizeMenu.addAction(self.resizeDefaultAction)
@@ -578,7 +579,7 @@ class Window(QMainWindow):
 		windowMenu.addAction(self.centerTheWindowAction)
 		#===============================================================
 		# Help menu
-		helpMenu = menuBar.addMenu(QIcon('icons/help.png'), '&Help')
+		helpMenu = menuBar.addMenu(load_icon('help.png'), '&Help')
 		helpMenu.addAction(self.helpContentAction)
 		helpMenu.addAction(self.aboutAction)
 	
@@ -1208,10 +1209,10 @@ class Window(QMainWindow):
 		for filename in self.listRecentFiles[::-1]:
 			
 			if filename == 'Vacío':
-				icon = QIcon('icons/icon.png')
+				icon = load_icon('icon.png')
 				name = '... Xyzzy'
 			else:
-				icon = QIcon('icons/recent-file.png')
+				icon = load_icon('recent-file.png')
 				path = filename.split('\\')
 				if len(path) > 3:
 					name = '...\\'+'\\'.join(path[-3:])
@@ -1241,7 +1242,7 @@ class Window(QMainWindow):
 		if not self.listRecentFiles == ['Vacío']:
 			
 			self.openRecentMenu.addSeparator()
-			action = QAction(QIcon('icons/delete.png'), 'Limpiar historial...', self)
+			action = QAction(load_icon('delete.png'), 'Limpiar historial...', self)
 			actionTip = 'Limpia el historial de archivos recientes'
 			action.setStatusTip(actionTip)
 			action.setToolTip(actionTip)
@@ -1341,7 +1342,7 @@ class Window(QMainWindow):
 		self.fileToolBar.setMovable(isMovable)
 		
 		isMovable = str(isMovable).lower()
-		self.checkToolBarFileFloatingAction.setIcon(QIcon(f'icons/check-{isMovable}.png'))
+		self.checkToolBarFileFloatingAction.setIcon(load_icon(f'check-{isMovable}.png'))
 	
 	def updateMenuCheckEdit(self):
 		
@@ -1350,27 +1351,27 @@ class Window(QMainWindow):
 		self.editToolBar.setMovable(isMovable)
 		
 		isMovable = str(isMovable).lower()
-		self.checkToolBarEditFloatingAction.setIcon(QIcon(f'icons/check-{isMovable}.png'))
+		self.checkToolBarEditFloatingAction.setIcon(load_icon(f'check-{isMovable}.png'))
 	
 	def updateMenuCheckFileShowNames(self):
 		btnStyle = self.fileToolBar.toolButtonStyle()
 		if btnStyle == Qt.ToolButtonTextUnderIcon:
-			self.checkToolBarFileShowNamesAction.setIcon(QIcon('icons/check-false.png'))
+			self.checkToolBarFileShowNamesAction.setIcon(load_icon('check-false.png'))
 			self.fileToolBar.setToolButtonStyle(Qt.ToolButtonIconOnly)
 			self.configs['checkToolBarFile']['ShowNamesAction'] = 'False'
 		else:
-			self.checkToolBarFileShowNamesAction.setIcon(QIcon('icons/check-true.png'))
+			self.checkToolBarFileShowNamesAction.setIcon(load_icon('check-true.png'))
 			self.fileToolBar.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
 			self.configs['checkToolBarFile']['ShowNamesAction'] = 'True'
 	
 	def updateMenuCheckEditShowNames(self):
 		btnStyle = self.editToolBar.toolButtonStyle()
 		if btnStyle == Qt.ToolButtonTextUnderIcon:
-			self.checkToolBarEditShowNamesAction.setIcon(QIcon('icons/check-false.png'))
+			self.checkToolBarEditShowNamesAction.setIcon(load_icon('check-false.png'))
 			self.editToolBar.setToolButtonStyle(Qt.ToolButtonIconOnly)
 			self.configs['checkToolBarEdit']['ShowNamesAction'] = 'False'
 		else:
-			self.checkToolBarEditShowNamesAction.setIcon(QIcon('icons/check-true.png'))
+			self.checkToolBarEditShowNamesAction.setIcon(load_icon('check-true.png'))
 			self.editToolBar.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
 			self.configs['checkToolBarEdit']['ShowNamesAction'] = 'True'
 	
@@ -1379,7 +1380,7 @@ class Window(QMainWindow):
 		self.toolbarFileIsVisible = not self.toolbarFileIsVisible
 		self.configs['checkToolBarFile']['VisibleAction'] = str(self.toolbarFileIsVisible)
 		visible = str(self.toolbarFileIsVisible).lower()
-		self.checkToolBarFileVisibleAction.setIcon(QIcon(f'icons/check-{visible}.png'))
+		self.checkToolBarFileVisibleAction.setIcon(load_icon(f'check-{visible}.png'))
 		
 		if self.toolbarFileIsVisible:
 			self.fileToolBar.show()
@@ -1400,7 +1401,7 @@ class Window(QMainWindow):
 		self.toolbarEditIsVisible = not self.toolbarEditIsVisible
 		self.configs['checkToolBarEdit']['VisibleAction'] = str(self.toolbarEditIsVisible)
 		visible = str(self.toolbarEditIsVisible).lower()
-		self.checkToolBarEditVisibleAction.setIcon(QIcon(f'icons/check-{visible}.png'))
+		self.checkToolBarEditVisibleAction.setIcon(load_icon(f'check-{visible}.png'))
 		
 		if self.toolbarEditIsVisible:
 			self.editToolBar.show()
@@ -1456,6 +1457,19 @@ class Window(QMainWindow):
 	#===================================================================
 	#===================================================================
 
+
+def resource_path(relative_path: str) -> str:
+    """Resuelve rutas tanto en desarrollo como dentro de PyInstaller (_MEIPASS)."""
+    base_path = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    return str(base_path / relative_path)
+
+
+def load_icon(name: str) -> QIcon:
+    path = resource_path(f"icons/{name}")
+    icon = QIcon(path)
+    if icon.isNull():
+        raise FileNotFoundError(f"No se pudo cargar el icono PyQt5: {path}")
+    return icon
 
 
 @atexit.register

@@ -1,9 +1,15 @@
 # FileTimeChanger
  Permite modificar los tiempos de Creación, Acceso y/o Modificación a cualquier archivo en Windows permitiendo colocar cualquier fecha Pasada o Futura (dentro de las limitaciones del sistema) con la finalidad de poder manipular las fechas de archivos.
-# Versión 1.1.0
-# Probado en Python 3.8.8 - Windows
-# Requisitos: PyQT5 y pywin32
-Comando: python -m pip install -r requirements.txt
+
+## Versión 1.1.1
+
+## Probado en Python 3.14.0 - Windows
+
+## Requisitos: PyQT5 y pywin32
+
+- Dependencias: pip install -r requirements.txt
+
+- Ejecutable: pyinstaller --onefile --windowed --icon="icons\icon.ico" --add-data "icons;icons" --name="File Time Changer" FileTimeChanger.py
 
 # Ejemplos:
 Al Cargar un archivo podremos ver lo siguiente:
@@ -90,3 +96,5 @@ En la pestaña "Edit" será posible apreciar 4 apartados: "Copy" que permite Cop
 Imagen de muestra.
 
 ![Capture21](images/FileTimeChanger-v1.1.0-21.png "Captura 21")
+
+
